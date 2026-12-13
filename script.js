@@ -75,6 +75,16 @@ const galleries={
     ['assets/churwalden-kitchen.webp','Küche und Essbereich'],
     ['assets/churwalden-bath.webp','Badezimmer'],
     ['assets/churwalden-balcony.webp','Balkon']
+  ],
+  wetzikon:[
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/25bfed4e-b7e5-45ab-9374-44f185d270b8.png?im_w=1200","Studio Wetzikon – Foto 1"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/8ead2891-5aa0-45d5-9417-a05908a75ee5.png?im_w=1200","Studio Wetzikon – Foto 2"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/a15ec4c4-4da2-4642-91a8-86cd55cfe19a.png?im_w=1200","Studio Wetzikon – Foto 3"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/4431725e-e624-4004-acc9-04828735d679.jpeg?im_w=1200","Studio Wetzikon – Foto 4"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/5b168a10-9441-4144-b1d8-fa4f68cd09e6.png?im_w=1200","Studio Wetzikon – Foto 5"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/b57ad0cc-6714-4839-874d-c62bc4f8d922.jpeg?im_w=1200","Studio Wetzikon – Foto 6"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/7b4c8b22-73c7-4380-8c8b-80deca8d4d5a.jpeg?im_w=1200","Studio Wetzikon – Foto 7"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/9fcabb2c-37d1-4017-b421-7c3e86249f61.jpeg?im_w=1200","Studio Wetzikon – Foto 8"]
   ]
 };
 const dialog=document.getElementById('lightbox');
@@ -86,7 +96,7 @@ function showImage(index){
   const gallery=galleries[activeGallery];
   active=(index+gallery.length)%gallery.length;
   dialogImage.src=gallery[active][0];
-  dialogImage.alt=gallery[active][1];
+  dialogImage.alt=activeGallery==='wetzikon' && document.documentElement.lang==='en'?'Wetzikon studio – photo '+(active+1):gallery[active][1];
   counter.textContent=(active+1)+' / '+gallery.length;
 }
 document.querySelectorAll('[data-gallery]').forEach(btn=>{
@@ -114,6 +124,13 @@ document.querySelectorAll('[data-churwalden-gallery]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     activeGallery='churwalden';
     showImage(Number(btn.dataset.churwaldenGallery));
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('[data-wetzikon-gallery]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeGallery='wetzikon';
+    showImage(Number(btn.dataset.wetzikonGallery));
     dialog.showModal();
   });
 });
@@ -245,6 +262,36 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "WETZIKON · ZÜRCHER OBERLAND":"WETZIKON · ZURICH OBERLAND",
+    "Studio Wetzikon":"Wetzikon Studio",
+    "Zentrum":"Centre",
+    "Studio Wetzikon Zentrum":"Wetzikon Centre Studio",
+    "Praktisches Studio mitten in Wetzikon, 2 Minuten vom Bahnhof":"Practical studio in the heart of Wetzikon, 2 minutes from the station",
+    "ZÜRCHER OBERLAND":"ZURICH OBERLAND",
+    "ZENTRUM":"CENTRE",
+    "ZENTRAL · BUSINESS · AUSFLÜGE":"CENTRAL · BUSINESS · DAY TRIPS",
+    "Gemütliches Studio mitten in Wetzikon, nur 2 Minuten zu Fuss vom Bahnhof. Hier ist alles da, was du für ein paar Tage oder Wochen brauchst: eine voll ausgestattete Küche mit Backofen und Geschirrspüler, ein eigener Waschturm und ein kleiner Sitzplatz im Innenhof für den Kaffee am Morgen.":"Cosy studio in the heart of Wetzikon, just a 2 minute walk from the train station. Everything you need for a few days or weeks is here: a fully equipped kitchen with oven and dishwasher, your own washer and dryer, and a small seating area in the courtyard for your morning coffee.",
+    "Zürich erreichst du in 20 Minuten mit dem Zug, den Flughafen in 20 Minuten mit dem Auto. Im Winter stehst du in einer halben Stunde auf der Piste im Atzmännig. Ideal für Arbeitsaufenthalte, Besuche und Ausflüge ins Zürcher Oberland.":"Zurich is 20 minutes away by train and the airport 20 minutes by car. In winter, the Atzmännig ski slopes are just half an hour away. Perfect for work stays, visits and trips to the Zurich Oberland.",
+    "Bis 3 Gäste":"Up to 3 guests",
+    "1 Doppelbett · 1 Schlafsofa":"1 double bed · 1 sofa bed",
+    "1 Badezimmer":"1 bathroom",
+    "Eigener Waschturm":"Private washer and dryer",
+    "Voll ausgestattete Küche":"Fully equipped kitchen",
+    "Backofen · Geschirrspüler":"Oven · dishwasher",
+    "2 Minuten zum Bahnhof":"2 minutes to the station",
+    "Haustiere erlaubt":"Pets allowed",
+    "Alle 8 Fotos ansehen":"View all 8 photos",
+    "WOHNEN IN WETZIKON":"STAYING IN WETZIKON",
+    "Kurze Wege ins Zürcher Oberland.":"The Zurich Oberland on your doorstep.",
+    "Schlafsofa":"Sofa bed",
+    "Backofen":"Oven",
+    "Geschirrspüler":"Dishwasher",
+    "Sitzplatz im Innenhof":"Courtyard seating",
+    "BUCHEN · WETZIKON":"BOOK · WETZIKON",
+    "Das Studio ist ab sofort buchbar.":"The studio is available to book now.",
+    "Auf Airbnb buchen":"Book on Airbnb",
+    "Wetzikon buchen":"Book Wetzikon",
+    "Kilchberg verbindet Familienkomfort mit See-Nähe, Zürich ist die kompakte City-Base, Dietlikon bietet viel Platz, Churwalden bringt die Bündner Bergwelt direkt vor die Tür und Wetzikon ist ideal für Aufenthalte im Zürcher Oberland.":"Kilchberg combines family comfort with proximity to the lake, Zurich is a compact city base, Dietlikon offers plenty of space, Churwalden puts the Graubünden mountains on your doorstep and Wetzikon is ideal for stays in the Zurich Oberland.",
     "Menü":"Menu","Unterkünfte":"Stays","Über uns":"About us","Kontakt":"Contact",
     "Ankommen.":"Arrive.","Wohlfühlen.":"Feel at home.","Bleiben.":"Stay.",
     "Besondere Unterkünfte für Tage, die sich nicht nach Hotel anfühlen sollen.":"Distinctive stays for days that should feel nothing like a hotel.",
@@ -359,7 +406,12 @@ document.addEventListener('keydown',e=>{
           'Galerie schließen':'Close gallery',
           'Vorheriges Bild':'Previous image',
           'Nächstes Bild':'Next image',
-          'Stay With Us Homes Startseite':'Stay With Us Homes home'
+          'Stay With Us Homes Startseite':'Stay With Us Homes home',
+          'Studio Wetzikon: Bild 1 vergrössern':'Wetzikon studio: enlarge photo 1',
+          'Studio Wetzikon: Bild 2 vergrössern':'Wetzikon studio: enlarge photo 2',
+          'Studio Wetzikon: Bild 3 vergrössern':'Wetzikon studio: enlarge photo 3',
+          'Studio Wetzikon: Bild 4 vergrössern':'Wetzikon studio: enlarge photo 4',
+          'Studio Wetzikon: Bild 5 vergrössern':'Wetzikon studio: enlarge photo 5'
         };
         el.setAttribute(attr,attrMap[original]||original);
       });
