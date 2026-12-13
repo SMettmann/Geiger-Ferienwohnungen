@@ -259,6 +259,22 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "NATUR · KULTUR · ZÜRCHER OBERLAND":"NATURE · CULTURE · ZURICH OBERLAND",
+    "Zentral wohnen.":"Stay central.",
+    "Vielfalt erleben.":"Discover more.",
+    "Von Wetzikon aus lassen sich Natur, Kultur und abwechslungsreiche Ausflüge wunderbar verbinden. Seen, Wanderwege und besondere Erlebnisse warten im Zürcher Oberland.":"From Wetzikon, it is easy to combine nature, culture and varied day trips. Lakes, hiking trails and distinctive experiences await in the Zurich Oberland.",
+    "Pfäffikersee":"Pfäffikersee",
+    "Spaziergänge am Wasser, naturnahe Ufer und entspannte Stunden im Grünen.":"Lakeside walks, natural shores and relaxing moments surrounded by greenery.",
+    "Juckerhof Seegräben":"Juckerhof Seegräben",
+    "Erlebnishof mit Hofladen, Restaurant und Blick über den Pfäffikersee.":"An adventure farm with a farm shop, restaurant and views over Lake Pfäffikon.",
+    "Sauriermuseum Aathal":"Aathal Dinosaur Museum",
+    "Fossilien und beeindruckende Dinosaurierskelette für kleine und grosse Entdecker.":"Fossils and impressive dinosaur skeletons for explorers of all ages.",
+    "Bachtel":"Bachtel",
+    "Wanderwege und weite Ausblicke vom Aussichtsturm ins Zürcher Oberland.":"Hiking trails and sweeping views across the Zurich Oberland from the lookout tower.",
+    "Atzmännig":"Atzmännig",
+    "Wintertage auf der Piste und abwechslungsreiche Freizeitangebote im Sommer.":"Winter days on the slopes and varied outdoor activities in summer.",
+    "Schloss Kyburg":"Kyburg Castle",
+    "Historische Burganlage und ein Ausflug in die Geschichte der Region.":"A historic castle and a journey into the region’s past.",
     "WETZIKON · ZÜRCHER OBERLAND":"WETZIKON · ZURICH OBERLAND",
     "Studio Wetzikon":"Wetzikon Studio",
     "Zentrum":"Centre",
@@ -397,6 +413,7 @@ document.addEventListener('keydown',e=>{
         if(!original)return;
         if(!english){el.setAttribute(attr,original);return;}
         const attrMap={
+          'Erlebnisse rund um Wetzikon':'Experiences around Wetzikon',
           'Wie können wir dir helfen?':'How can we help you?',
           'Hauptnavigation':'Main navigation',
           'Sprache wählen':'Choose language',
