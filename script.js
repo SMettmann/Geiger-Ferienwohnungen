@@ -24,7 +24,23 @@ menuButton?.addEventListener('click',()=>{
   const open=nav.classList.toggle('open');
   menuButton.setAttribute('aria-expanded',String(open));
 });
-nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && nav?.classList.contains('open')){
+    nav.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded','false');
+    menuButton?.focus();
+  }
+});
+window.matchMedia('(min-width:901px)').addEventListener('change',event=>{
+  if(event.matches){
+    nav?.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded','false');
+  }
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Brand scroll-to-top without leaving #top in the URL
@@ -279,6 +295,7 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "Alle Unterkünfte":"All stays",
     "Du interessierst dich bereits für diese Unterkunft? Schreib uns gerne eine Nachricht. Wir freuen uns auf deine Anfrage und helfen dir persönlich weiter.":"Already interested in this property? Send us a message. We look forward to your enquiry and will be happy to help you personally.",
     "Online-Buchung · Coming soon":"Online booking · Coming soon",
     "Jetzt unverbindlich anfragen":"Enquire now",
@@ -486,6 +503,7 @@ document.addEventListener('keydown',e=>{
         if(!original)return;
         if(!english){el.setAttribute(attr,original);return;}
         const attrMap={
+          'Unterkünfte':'Stays',
           'Erlebnisse rund um Rüschlikon':'Experiences around Rüschlikon',
           'Haus am See Rüschlikon: Bild 1 vergrössern':'Lakeside house Rüschlikon: enlarge photo 1',
           'Haus am See Rüschlikon: Bild 2 vergrössern':'Lakeside house Rüschlikon: enlarge photo 2',
