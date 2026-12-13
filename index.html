@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261213-rueschlikon-1">
+  <link rel="stylesheet" href="style.css?v=20261213-anfragen-1">
   <!-- pages-refresh-20260920-2 -->
 </head>
 <body>
@@ -618,8 +618,12 @@
           <h2>Buchung in Kürze verfügbar.</h2>
           <p>Die Online-Direktbuchung für dieses Studio wird in Kürze freigeschaltet.</p>
         </div>
+        <p>Du interessierst dich bereits für diese Unterkunft? Schreib uns gerne eine Nachricht. Wir freuen uns auf deine Anfrage und helfen dir persönlich weiter.</p>
       </div>
-      <button class="btn btn-dark wetzikon-coming-soon" type="button" disabled>Coming soon</button>
+      <div class="booking-enquiry-actions">
+        <a class="btn btn-dark" href="#kontakt" data-contact-open data-contact-property="Wetzikon">Jetzt unverbindlich anfragen</a>
+        <span class="booking-coming-soon-note">Online-Buchung · Coming soon</span>
+      </div>
     </section>
 
     <section class="nearby wetzikon-nearby" id="wetzikon-erleben">
@@ -710,8 +714,12 @@
           <h2>Buchung in Kürze verfügbar.</h2>
           <p>Aufenthalte ab 18. Dezember 2026. Die Online-Direktbuchung wird in Kürze freigeschaltet.</p>
         </div>
+        <p>Du interessierst dich bereits für diese Unterkunft? Schreib uns gerne eine Nachricht. Wir freuen uns auf deine Anfrage und helfen dir persönlich weiter.</p>
       </div>
-      <button class="btn btn-dark wetzikon-coming-soon" type="button" disabled>Coming soon</button>
+      <div class="booking-enquiry-actions">
+        <a class="btn btn-dark" href="#kontakt" data-contact-open data-contact-property="Rüschlikon">Jetzt unverbindlich anfragen</a>
+        <span class="booking-coming-soon-note">Online-Buchung · Coming soon</span>
+      </div>
     </section>
     <section class="nearby rueschlikon-nearby" id="rueschlikon-erleben">
       <div class="section nearby-head">
@@ -819,7 +827,7 @@
       <div class="contact-dialog-intro">
         <p class="eyebrow">KONTAKT</p>
         <h2 id="contact-title">Wie können wir helfen?</h2>
-        <p>Schreib uns kurz, worum es geht. Für Verfügbarkeit und Preise nutzt du am besten direkt den Kalender der jeweiligen Unterkunft.</p>
+        <p>Schreib uns kurz, worum es geht. Bei einer Anfrage zu einem Aufenthalt nenne uns gerne deinen gewünschten Reisezeitraum und die Anzahl der Gäste. Wo die Direktbuchung bereits verfügbar ist, findest du Verfügbarkeit und Preise auch im Kalender der Unterkunft.</p>
       </div>
 
       <form class="contact-form" id="contact-form">
@@ -847,8 +855,8 @@
               <option>Zürich</option>
               <option>Dietlikon</option>
               <option>Churwalden</option>
-              <option>Wetzikon</option>
-              <option>Rüschlikon</option>
+              <option value="Wetzikon">Wetzikon</option>
+              <option value="Rüschlikon">Rüschlikon</option>
               <option>Allgemeine Anfrage</option>
             </select>
           </label>
@@ -879,6 +887,6 @@
     <button class="lightbox-next" aria-label="Nächstes Bild">→</button>
     <span id="lightbox-counter"></span>
   </dialog>
-  <script src="script.js?v=20261213-rueschlikon-1"></script>
+  <script src="script.js?v=20261213-anfragen-1"></script>
 </body>
 </html>
