@@ -30,7 +30,6 @@
 
   <script>
     const allowed=new Set(['3220877','3220882','3319157','3419581','3588793','3571351']);
-    const directApartmentIds=new Set(['3588793','3571351']);
     const params=new URLSearchParams(location.search);
     const property=params.get('property');
 
@@ -44,9 +43,7 @@
     smoobuScript.src='https://login.smoobu.com/js/Settings/BookingToolIframe.js';
     smoobuScript.onload=()=>{
       BookingToolIframe.initialize({
-        url:directApartmentIds.has(property)
-          ? 'https://login.smoobu.com/de/booking-tool/iframe/1676062/'+property
-          : 'https://login.smoobu.com/de/booking-tool/iframe/1676062?apartmentGroups[]='+property,
+        url:'https://login.smoobu.com/de/booking-tool/iframe/1676062?apartmentGroups[]='+property,
         baseUrl:'https://login.smoobu.com',
         target:'#bookingTarget'
       });
