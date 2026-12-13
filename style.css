@@ -1355,3 +1355,8 @@ textarea,
 .ruesch-wild{background:linear-gradient(145deg,#35483d,#1f2b26)}
 .ruesch-city{background:linear-gradient(145deg,#354b51,#24312e)}
 @media(max-width:560px){.rueschlikon-nearby .experience-card{min-height:465px}}
+
+/* Enquiries for properties awaiting direct booking */
+.booking-enquiry-actions{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.booking-coming-soon-note{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:560px){.booking-enquiry-actions{align-items:flex-start;flex-direction:column;gap:12px}.booking-enquiry-actions .btn{max-width:100%;text-align:center}}
