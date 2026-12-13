@@ -82,6 +82,13 @@ const galleries={
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/8ead2891-5aa0-45d5-9417-a05908a75ee5.png?im_w=1200","Voll ausgestattete Küche mit Esstisch","Fully equipped kitchen with dining table"],
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/4431725e-e624-4004-acc9-04828735d679.jpeg?im_w=1200","Sitzplatz im Innenhof","Courtyard seating"],
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/a15ec4c4-4da2-4642-91a8-86cd55cfe19a.png?im_w=1200","Badezimmer mit Dusche, Waschmaschine und Trockner","Bathroom with shower, washer and dryer"]
+  ],
+  rueschlikon:[
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/de2db77d-a4d5-4618-a18f-c861243b5637.jpeg?im_w=1200","Wohnzimmer mit Blick auf den Zürichsee","Living room overlooking Lake Zurich"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/26ffb82b-2624-4479-840f-377d21578b9f.jpeg?im_w=1200","Grosser Esstisch für gemeinsame Mahlzeiten","Large dining table for shared meals"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/f00d682b-c8ee-4154-9901-42d087dd336c.png?im_w=1200","Helles Schlafzimmer mit Blick ins Badezimmer","Bright bedroom with a view into the bathroom"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/8e57a073-e262-4014-b1da-91a6abea6d7d.jpeg?im_w=1200","Schlafzimmer mit offenem Fenster und Seeblick","Bedroom with an open window and lake view"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/e5c71d32-d2d8-4aa3-92cc-dac1cd744ae6.jpeg?im_w=1200","Spielecke für Kinder","Children's play corner"]
   ]
 };
 const dialog=document.getElementById('lightbox');
@@ -93,7 +100,7 @@ function showImage(index){
   const gallery=galleries[activeGallery];
   active=(index+gallery.length)%gallery.length;
   dialogImage.src=gallery[active][0];
-  dialogImage.alt=activeGallery==='wetzikon' && document.documentElement.lang==='en'?gallery[active][2]:gallery[active][1];
+  dialogImage.alt=['wetzikon','rueschlikon'].includes(activeGallery) && document.documentElement.lang==='en'?gallery[active][2]:gallery[active][1];
   counter.textContent=(active+1)+' / '+gallery.length;
 }
 document.querySelectorAll('[data-gallery]').forEach(btn=>{
@@ -128,6 +135,13 @@ document.querySelectorAll('[data-wetzikon-gallery]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     activeGallery='wetzikon';
     showImage(Number(btn.dataset.wetzikonGallery));
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('[data-rueschlikon-gallery]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeGallery='rueschlikon';
+    showImage(Number(btn.dataset.rueschlikonGallery));
     dialog.showModal();
   });
 });
@@ -259,6 +273,55 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "RÜSCHLIKON · ZÜRICHSEE":"RÜSCHLIKON · LAKE ZURICH",
+    "Haus am See":"Lakeside house",
+    "Haus am See Rüschlikon":"Lakeside house Rüschlikon",
+    "Ganzes Haus direkt am Zürichsee, für bis zu 10 Gäste":"Entire house right on Lake Zurich, for up to 10 guests",
+    "SEEBLICK · FAMILIE · GEMEINSAM ZEIT VERBRINGEN":"LAKE VIEWS · FAMILY · TIME TOGETHER",
+    "Ankommen, durchatmen und den Blick über den Zürichsee geniessen. Unser Haus in Rüschlikon liegt direkt am Wasser, mit einem grossen Garten und drei Balkonen, und Zürich ist nur wenige Minuten entfernt. Fünf Schlafzimmer bieten Platz für bis zu 10 Gäste.":"Arrive, breathe and enjoy the view across Lake Zurich. Our house in Rüschlikon sits right on the water, with a large garden and three balconies, just minutes from Zurich. Five bedrooms sleep up to 10 guests.",
+    "In der Küche kocht ihr gemeinsam, am grossen Esstisch und im Wohnzimmer verbringt ihr gemütliche Abende. Waschküche, Garage und zwei Parkplätze sind dabei, Hunde sind willkommen. Ideal für Familien, Freundesgruppen und Firmen.":"Cook together in the kitchen and spend cosy evenings at the big dining table and in the living room. Laundry room, garage and two parking spaces are included, and dogs are welcome. Perfect for families, groups of friends and companies.",
+    "Bis 10 Gäste":"Up to 10 guests",
+    "5 Schlafzimmer":"5 bedrooms",
+    "3 Badezimmer":"3 bathrooms",
+    "Eigene Waschküche":"Private laundry room",
+    "Grosser Garten":"Large garden",
+    "3 Balkone · Hunde willkommen":"3 balconies · dogs welcome",
+    "Garage und 2 Parkplätze":"Garage and 2 parking spaces",
+    "Ganzes Haus am Zürichsee":"Entire house on Lake Zurich",
+    "WOHNEN IN RÜSCHLIKON":"STAYING IN RÜSCHLIKON",
+    "Gemeinsam ankommen. Am See bleiben.":"Arrive together. Stay by the lake.",
+    "3 Kingsize-Doppelbetten":"3 king-size double beds",
+    "2 Einzelbetten":"2 single beds",
+    "1 Schlafsofa":"1 sofa bed",
+    "1 aufblasbares Bett":"1 inflatable bed",
+    "Babybett":"Cot",
+    "Grosser Esstisch":"Large dining table",
+    "Wohnzimmer":"Living room",
+    "Waschküche":"Laundry room",
+    "3 Balkone":"3 balconies",
+    "Garage":"Garage",
+    "Hunde willkommen":"Dogs welcome",
+    "BUCHEN · RÜSCHLIKON":"BOOK · RÜSCHLIKON",
+    "Aufenthalte ab 18. Dezember 2026. Die Online-Direktbuchung wird in Kürze freigeschaltet.":"Stays from 18 December 2026. Online direct booking will be available soon.",
+    "SEE · NATUR · STADT":"LAKE · NATURE · CITY",
+    "Am See ankommen.":"Arrive by the lake.",
+    "Die Region entdecken.":"Explore the region.",
+    "Rund um Rüschlikon treffen entspannte Stunden am Zürichsee auf Naturerlebnisse und die Vielfalt der Stadt Zürich. Entdecke die Region zu Fuss, auf dem Wasser oder bei einem Familienausflug.":"Around Rüschlikon, relaxing moments by Lake Zurich meet nature experiences and the variety of Zurich city. Explore the region on foot, on the water or on a family day out.",
+    "Rüschlikon · Coming soon":"Rüschlikon · Coming soon",
+    "ZÜRICH · KILCHBERG · DIETLIKON · CHURWALDEN · WETZIKON · RÜSCHLIKON":"ZURICH · KILCHBERG · DIETLIKON · CHURWALDEN · WETZIKON · RÜSCHLIKON",
+    "Kilchberg verbindet Familienkomfort mit See-Nähe, Zürich ist die kompakte City-Base, Dietlikon bietet viel Platz, Churwalden bringt die Bündner Bergwelt direkt vor die Tür, Wetzikon ist ideal für Aufenthalte im Zürcher Oberland und Rüschlikon bietet ein ganzes Haus am Zürichsee.":"Kilchberg combines family comfort with proximity to the lake, Zurich is a compact city base, Dietlikon offers plenty of space, Churwalden puts the Graubünden mountains on your doorstep, Wetzikon is ideal for stays in the Zurich Oberland and Rüschlikon offers an entire house on Lake Zurich.",
+    "Park im Grüene":"Park im Grüene",
+    "Weite Grünflächen, Spielmöglichkeiten und schöne Ausblicke über den Zürichsee.":"Open green spaces, play areas and beautiful views across Lake Zurich.",
+    "Seebad Tracht":"Tracht lakeside bathing area",
+    "In der warmen Jahreszeit baden und entspannte Stunden am Seeufer geniessen.":"Swim and enjoy relaxing hours by the lake during the warmer months.",
+    "Lindt Home of Chocolate":"Lindt Home of Chocolate",
+    "Die Welt der Schokolade im Museum in Kilchberg entdecken.":"Discover the world of chocolate at the museum in Kilchberg.",
+    "Zürichsee-Schifffahrt":"Lake Zurich boat trips",
+    "Die Region aus einer anderen Perspektive erleben – bei einer Fahrt auf dem See.":"Discover the region from a different perspective on a lake cruise.",
+    "Wildnispark Zürich Langenberg":"Wildnispark Zurich Langenberg",
+    "Ein Ausflug in die Tierwelt und Natur für Gross und Klein.":"Discover wildlife and nature on a day out for all ages.",
+    "Zürcher Altstadt":"Zurich Old Town",
+    "Historische Gassen, Cafés und Kultur in der Stadt Zürich.":"Historic streets, cafés and culture in the city of Zurich.",
     "NATUR · KULTUR · ZÜRCHER OBERLAND":"NATURE · CULTURE · ZURICH OBERLAND",
     "Zentral wohnen.":"Stay central.",
     "Vielfalt erleben.":"Discover more.",
@@ -413,6 +476,12 @@ document.addEventListener('keydown',e=>{
         if(!original)return;
         if(!english){el.setAttribute(attr,original);return;}
         const attrMap={
+          'Erlebnisse rund um Rüschlikon':'Experiences around Rüschlikon',
+          'Haus am See Rüschlikon: Bild 1 vergrössern':'Lakeside house Rüschlikon: enlarge photo 1',
+          'Haus am See Rüschlikon: Bild 2 vergrössern':'Lakeside house Rüschlikon: enlarge photo 2',
+          'Haus am See Rüschlikon: Bild 3 vergrössern':'Lakeside house Rüschlikon: enlarge photo 3',
+          'Haus am See Rüschlikon: Bild 4 vergrössern':'Lakeside house Rüschlikon: enlarge photo 4',
+          'Haus am See Rüschlikon: Bild 5 vergrössern':'Lakeside house Rüschlikon: enlarge photo 5',
           'Erlebnisse rund um Wetzikon':'Experiences around Wetzikon',
           'Wie können wir dir helfen?':'How can we help you?',
           'Hauptnavigation':'Main navigation',
@@ -432,7 +501,7 @@ document.addEventListener('keydown',e=>{
       });
     });
 
-    document.querySelectorAll('#wetzikon img[data-alt-en]').forEach(img=>{
+    document.querySelectorAll('#wetzikon img[data-alt-en],#rueschlikon img[data-alt-en],.stay-card-rueschlikon img[data-alt-en]').forEach(img=>{
       if(!img.dataset.altDe) img.dataset.altDe=img.alt;
       img.alt=english?img.dataset.altEn:img.dataset.altDe;
     });
