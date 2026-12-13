@@ -77,14 +77,11 @@ const galleries={
     ['assets/churwalden-balcony.webp','Balkon']
   ],
   wetzikon:[
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/25bfed4e-b7e5-45ab-9374-44f185d270b8.png?im_w=1200","Studio Wetzikon – Foto 1"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/8ead2891-5aa0-45d5-9417-a05908a75ee5.png?im_w=1200","Studio Wetzikon – Foto 2"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/a15ec4c4-4da2-4642-91a8-86cd55cfe19a.png?im_w=1200","Studio Wetzikon – Foto 3"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/4431725e-e624-4004-acc9-04828735d679.jpeg?im_w=1200","Studio Wetzikon – Foto 4"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/5b168a10-9441-4144-b1d8-fa4f68cd09e6.png?im_w=1200","Studio Wetzikon – Foto 5"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/b57ad0cc-6714-4839-874d-c62bc4f8d922.jpeg?im_w=1200","Studio Wetzikon – Foto 6"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/7b4c8b22-73c7-4380-8c8b-80deca8d4d5a.jpeg?im_w=1200","Studio Wetzikon – Foto 7"],
-    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/9fcabb2c-37d1-4017-b421-7c3e86249f61.jpeg?im_w=1200","Studio Wetzikon – Foto 8"]
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/25bfed4e-b7e5-45ab-9374-44f185d270b8.png?im_w=1200","Doppelbett und Schlafsofa im Studio Wetzikon","Double bed and sofa bed in Wetzikon studio"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/5b168a10-9441-4144-b1d8-fa4f68cd09e6.png?im_w=1200","Gesamtansicht mit Bett, Sofa, TV und Esstisch","Studio overview with bed, sofa, TV and dining table"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/8ead2891-5aa0-45d5-9417-a05908a75ee5.png?im_w=1200","Voll ausgestattete Küche mit Esstisch","Fully equipped kitchen with dining table"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/4431725e-e624-4004-acc9-04828735d679.jpeg?im_w=1200","Sitzplatz im Innenhof","Courtyard seating"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/a15ec4c4-4da2-4642-91a8-86cd55cfe19a.png?im_w=1200","Badezimmer mit Dusche, Waschmaschine und Trockner","Bathroom with shower, washer and dryer"]
   ]
 };
 const dialog=document.getElementById('lightbox');
@@ -96,7 +93,7 @@ function showImage(index){
   const gallery=galleries[activeGallery];
   active=(index+gallery.length)%gallery.length;
   dialogImage.src=gallery[active][0];
-  dialogImage.alt=activeGallery==='wetzikon' && document.documentElement.lang==='en'?'Wetzikon studio – photo '+(active+1):gallery[active][1];
+  dialogImage.alt=activeGallery==='wetzikon' && document.documentElement.lang==='en'?gallery[active][2]:gallery[active][1];
   counter.textContent=(active+1)+' / '+gallery.length;
 }
 document.querySelectorAll('[data-gallery]').forEach(btn=>{
@@ -280,7 +277,6 @@ document.addEventListener('keydown',e=>{
     "Backofen · Geschirrspüler":"Oven · dishwasher",
     "2 Minuten zum Bahnhof":"2 minutes to the station",
     "Haustiere erlaubt":"Pets allowed",
-    "Alle 8 Fotos ansehen":"View all 8 photos",
     "WOHNEN IN WETZIKON":"STAYING IN WETZIKON",
     "Kurze Wege ins Zürcher Oberland.":"The Zurich Oberland on your doorstep.",
     "Schlafsofa":"Sofa bed",
@@ -288,9 +284,11 @@ document.addEventListener('keydown',e=>{
     "Geschirrspüler":"Dishwasher",
     "Sitzplatz im Innenhof":"Courtyard seating",
     "BUCHEN · WETZIKON":"BOOK · WETZIKON",
-    "Das Studio ist ab sofort buchbar.":"The studio is available to book now.",
-    "Auf Airbnb buchen":"Book on Airbnb",
-    "Wetzikon buchen":"Book Wetzikon",
+    "Buchungsinformationen":"Booking information",
+    "Buchung in Kürze verfügbar.":"Booking coming soon.",
+    "Die Online-Direktbuchung für dieses Studio wird in Kürze freigeschaltet.":"Online direct booking for this studio will be available soon.",
+    "Wetzikon · Coming soon":"Wetzikon · Coming soon",
+    "ZÜRICH · KILCHBERG · DIETLIKON · CHURWALDEN · WETZIKON":"ZURICH · KILCHBERG · DIETLIKON · CHURWALDEN · WETZIKON",
     "Kilchberg verbindet Familienkomfort mit See-Nähe, Zürich ist die kompakte City-Base, Dietlikon bietet viel Platz, Churwalden bringt die Bündner Bergwelt direkt vor die Tür und Wetzikon ist ideal für Aufenthalte im Zürcher Oberland.":"Kilchberg combines family comfort with proximity to the lake, Zurich is a compact city base, Dietlikon offers plenty of space, Churwalden puts the Graubünden mountains on your doorstep and Wetzikon is ideal for stays in the Zurich Oberland.",
     "Menü":"Menu","Unterkünfte":"Stays","Über uns":"About us","Kontakt":"Contact",
     "Ankommen.":"Arrive.","Wohlfühlen.":"Feel at home.","Bleiben.":"Stay.",
@@ -417,6 +415,10 @@ document.addEventListener('keydown',e=>{
       });
     });
 
+    document.querySelectorAll('#wetzikon img[data-alt-en]').forEach(img=>{
+      if(!img.dataset.altDe) img.dataset.altDe=img.alt;
+      img.alt=english?img.dataset.altEn:img.dataset.altDe;
+    });
     document.documentElement.lang=lang;
     document.querySelectorAll('.language-option').forEach(btn=>{
       const active=btn.dataset.lang===lang;
