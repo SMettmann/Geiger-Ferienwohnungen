@@ -1337,3 +1337,21 @@ textarea,
 .wetz-ski{background:linear-gradient(145deg,#35483d,#1f2b26)}
 .wetz-castle{background:linear-gradient(145deg,#354b51,#24312e)}
 @media(max-width:560px){.wetzikon-nearby .experience-card{min-height:465px}}
+
+/* Rüschlikon: sixth property and regional experiences. */
+.stay-card-rueschlikon{color:#fff;border:0}
+.stay-card-rueschlikon>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+@media(min-width:901px){.stay-grid{grid-template-rows:repeat(3,350px)}.stay-card-featured{grid-row:auto}}
+@media(min-width:901px) and (max-width:1320px){.main-nav{gap:12px;font-size:14px}.site-header{padding-inline:18px}}
+@media(max-width:900px){.stay-grid{grid-template-rows:600px repeat(5,300px)}.stay-card-featured{grid-row:auto}}
+@media(max-width:560px){.stay-grid{grid-template-rows:500px repeat(5,340px)}}
+.rueschlikon-gallery .gallery-main img{object-position:center 45%}
+.rueschlikon-nearby{background:#24302b}
+.rueschlikon-nearby .experience-card{min-height:420px;border-color:rgba(255,255,255,.1)}
+.ruesch-farm{background:linear-gradient(145deg,#394a3e,#1d2924)}
+.ruesch-lake{background:linear-gradient(145deg,#31515a,#243c3d)}
+.ruesch-museum{background:linear-gradient(145deg,#4a453f,#262f2b)}
+.ruesch-boat{background:linear-gradient(145deg,#284e58,#18302f)}
+.ruesch-wild{background:linear-gradient(145deg,#35483d,#1f2b26)}
+.ruesch-city{background:linear-gradient(145deg,#354b51,#24312e)}
+@media(max-width:560px){.rueschlikon-nearby .experience-card{min-height:465px}}
