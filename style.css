@@ -1323,3 +1323,17 @@ textarea,
 /* Wetzikon booking is not active yet. */
 .wetzikon-coming-soon:disabled{opacity:.65;cursor:default;pointer-events:none}
 .wetzikon-gallery .gallery-tall img{object-position:center 65%}
+
+/* Wetzikon experiences: same editorial rail as the existing properties. */
+.wetzikon-nearby{background:#24302b}
+.wetzikon-nearby .experience-card{min-height:420px;border-color:rgba(255,255,255,.1)}
+.wetzikon-nearby .experience-card::after{display:block}
+.wetzikon-nearby .experience-card>div{min-height:210px}
+.wetzikon-nearby .experience-card p{color:rgba(255,255,255,.66)}
+.wetz-lake{background:linear-gradient(145deg,#31515a,#243c3d)}
+.wetz-farm{background:linear-gradient(145deg,#394a3e,#1d2924)}
+.wetz-museum{background:linear-gradient(145deg,#4a453f,#262f2b)}
+.wetz-hill{background:linear-gradient(145deg,#284e58,#18302f)}
+.wetz-ski{background:linear-gradient(145deg,#35483d,#1f2b26)}
+.wetz-castle{background:linear-gradient(145deg,#354b51,#24312e)}
+@media(max-width:560px){.wetzikon-nearby .experience-card{min-height:465px}}
