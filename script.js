@@ -208,7 +208,13 @@ document.addEventListener('keydown',e=>{
       event.preventDefault();
       nav?.classList.remove('open');
       menuButton?.setAttribute('aria-expanded','false');
-      dialog?.showModal();
+      const property=link.dataset.contactProperty;
+      const propertySelect=form?.querySelector('select[name="property"]');
+      if(property && propertySelect && [...propertySelect.options].some(option=>option.value===property)){
+        propertySelect.value=property;
+      }
+      if(status && !form?.querySelector('.contact-submit')?.disabled)status.textContent='';
+      if(dialog && !dialog.open)dialog.showModal();
     });
   });
 
@@ -273,6 +279,10 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "Du interessierst dich bereits für diese Unterkunft? Schreib uns gerne eine Nachricht. Wir freuen uns auf deine Anfrage und helfen dir persönlich weiter.":"Already interested in this property? Send us a message. We look forward to your enquiry and will be happy to help you personally.",
+    "Online-Buchung · Coming soon":"Online booking · Coming soon",
+    "Jetzt unverbindlich anfragen":"Enquire now",
+    "Schreib uns kurz, worum es geht. Bei einer Anfrage zu einem Aufenthalt nenne uns gerne deinen gewünschten Reisezeitraum und die Anzahl der Gäste. Wo die Direktbuchung bereits verfügbar ist, findest du Verfügbarkeit und Preise auch im Kalender der Unterkunft.":"Tell us briefly what you need. If you are enquiring about a stay, please include your preferred travel dates and number of guests. Where direct booking is already available, you can also check availability and prices in the property's calendar.",
     "RÜSCHLIKON · ZÜRICHSEE":"RÜSCHLIKON · LAKE ZURICH",
     "Haus am See":"Lakeside house",
     "Haus am See Rüschlikon":"Lakeside house Rüschlikon",
