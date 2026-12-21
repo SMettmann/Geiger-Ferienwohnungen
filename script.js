@@ -257,6 +257,7 @@ document.addEventListener('keydown',e=>{
       const result=await response.json().catch(()=>({}));
       if(!response.ok || result.success===false)throw new Error('FormSubmit error');
 
+      if(result.success===true || result.success==='true')window.dispatchEvent(new CustomEvent('swh:contact-sent'));
       form.reset();
       if(status){
         status.textContent=lang==='en'
