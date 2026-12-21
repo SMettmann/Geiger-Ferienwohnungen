@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://awazqnjvyiexkwbhcfmv.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Marketing | Stay With Us Homes</title>
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">stay with us <span>HOMES</span></a><span class="top-label">MARKETING & STATISTIK</span><button id="logout" class="quiet" hidden>Abmelden</button></header>
+  <main>
+    <section id="auth-view" class="auth-card">
+      <div class="eyebrow">Geschützter Bereich</div><h1 id="auth-title">Willkommen zurück.</h1><p id="auth-intro">Melde dich an, um die Besucherzahlen und Kampagnen von Stay with us Homes einzusehen.</p>
+      <form id="auth-form"><label for="email">E-Mail-Adresse</label><input id="email" type="email" autocomplete="username" required placeholder="name@beispiel.ch" maxlength="254"><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"><div id="repeat-wrap" hidden><label for="repeat">Passwort wiederholen</label><input id="repeat" type="password" autocomplete="new-password" maxlength="128"></div><button id="auth-submit" type="submit" class="primary">Anmelden</button><p id="auth-status" class="status" role="status" aria-live="polite"></p></form>
+      <a class="quiet" href="/">Zur Website</a>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="heading"><div><div class="eyebrow">Stay with us Homes</div><h1>Deine Marketingübersicht</h1><p>Erkenne, was deine Werbung bewirkt.</p></div><div class="toolbar"><label class="sr-only" for="range">Zeitraum</label><select id="range"><option value="7">Letzte 7 Tage</option><option value="30" selected>Letzte 30 Tage</option><option value="90">Letzte 90 Tage</option><option value="all">Seit Beginn</option></select><button id="refresh" class="secondary">Aktualisieren</button></div></div>
+      <p class="notice" id="dashboard-status" role="status" aria-live="polite">Statistik wird geladen …</p>
+      <div class="stats">
+        <article class="stat"><span>Website-Aufrufe</span><strong id="metric-total">–</strong><small id="metric-today">–</small></article>
+        <article class="stat featured"><span>Bergbrief · QR-Link</span><strong id="metric-bergbrief">–</strong><small id="metric-bergshare">–</small></article>
+        <article class="stat"><span>Kontaktanfragen</span><strong id="metric-contacts">–</strong><small id="metric-qrcontacts">–</small></article>
+        <article class="stat"><span>Buchungsinteresse</span><strong id="metric-booking">–</strong><small>Klicks auf Verfügbarkeit / Buchen</small></article>
+      </div>
+      <section class="panel trend"><div class="panel-heading"><div><h2>Besucherentwicklung</h2><p id="chart-period">Aufrufe im gewählten Zeitraum</p></div><div class="legend"><span><i class="dot normal"></i>Übrige Aufrufe</span><span><i class="dot campaign"></i>Bergbrief</span></div></div><div id="chart" class="chart" aria-label="Besucherentwicklung"></div><div class="chart-footer"><span id="chart-first"></span><span id="chart-last"></span></div></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Werbekampagnen</h2><p>Gesamtergebnisse seit Beginn · Anzahl verteilter Briefe oder Flyer selbst eintragen.</p></div><button id="toggle-create" class="primary compact">+ Kampagne</button></div>
+      <form class="create-form" id="campaign-form" hidden><label>Name<input id="campaign-name" maxlength="100" required placeholder="z. B. Flyer Zürich"></label><label>Link-Kürzel<input id="campaign-code" pattern="[a-z0-9][a-z0-9_-]{0,39}" maxlength="40" required placeholder="flyer-zuerich"></label><label>Verteilte Exemplare<input id="campaign-dist" type="number" min="0" max="10000000" value="0" required></label><button class="primary" type="submit">Speichern</button></form>
+      <div class="table-scroll"><table><thead><tr><th>Kampagne</th><th>Aufrufe</th><th>Anfragen</th><th>Verteilt</th><th>Aufrufe je Exemplar</th><th>Link</th></tr></thead><tbody id="campaign-list"></tbody></table></div><p class="muted">Ein Aufruf kann mehrfach von derselben Person stammen. Die Aufrufe je Exemplar sind deshalb eine Näherung, keine eindeutige Rücklaufquote.</p></section>
+      <div class="two-col"><section class="panel"><h2>Woher kommen die Aufrufe?</h2><p>Im gewählten Zeitraum</p><div id="source-list" class="bar-list"></div></section><section class="panel"><h2>Interesse an Unterkünften</h2><p>Klicks auf die Buchungsbereiche – keine bestätigten Buchungen.</p><div id="booking-list" class="bar-list"></div></section></div>
+      <section class="panel foot-panel"><div><h2>Statistik exportieren</h2><p>Die gewählte Zeitspanne als CSV für Excel oder Numbers.</p></div><button id="export" class="secondary">CSV exportieren</button></section>
+      <p class="muted foot-note">Gezählt werden Aufrufe der Startseite, erfolgreiche Kontaktformular-Sendungen und Buchungs-Klicks. Die Statistik beginnt mit der Aktivierung; sie erfasst keine eindeutigen Personen und keine Buchungen in Smoobu. Blockierte Analyseaufrufe und automatisierte Anfragen können die Zahlen beeinflussen. Zeitzone: Schweiz.</p>
+    </section>
+  </main>
+  <footer>Stay with us Homes · Interner Bereich</footer>
+  <script src="../marketing-config.js?v=1"></script><script src="admin.js?v=1"></script>
+</body></html>
