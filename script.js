@@ -83,6 +83,13 @@ const galleries={
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/4431725e-e624-4004-acc9-04828735d679.jpeg?im_w=1200","Sitzplatz im Innenhof","Courtyard seating"],
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1823034490829994992/original/a15ec4c4-4da2-4642-91a8-86cd55cfe19a.png?im_w=1200","Badezimmer mit Dusche, Waschmaschine und Trockner","Bathroom with shower, washer and dryer"]
   ],
+  wetzikonBahnhof:[
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1844378783782800231/original/638506e4-f72a-4a84-a27e-4cd1e0faade2.png?im_w=1200","Zimmer 1 mit Doppelbett","Room 1 with a double bed"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1844378783782800231/original/c6e29425-e74a-4c5c-acaa-5985b0b2d924.png?im_w=1200","Tisch mit zwei Stühlen am Fenster","Table with two chairs by the window"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1844378783782800231/original/b8270c5e-8481-439b-a7a4-3f9f22670d4d.png?im_w=1200","Küche mit Kochfeld, Kaffeemaschine und Wasserkocher","Kitchen with hob, coffee machine and kettle"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1844378783782800231/original/9452d03c-217f-43b9-811e-f56bebe61fb3.png?im_w=1200","Zimmer 2 mit Doppelbett und Kleiderschrank","Room 2 with double bed and wardrobe"],
+    ["https://a0.muscache.com/im/pictures/hosting/Hosting-1844378783782800231/original/e6eda23c-ccf4-4859-a8ac-ccfd68edb304.png?im_w=1200","Badezimmer mit Dusche und WC","Bathroom with shower and toilet"]
+  ],
   rueschlikon:[
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/de2db77d-a4d5-4618-a18f-c861243b5637.jpeg?im_w=1200","Wohnzimmer mit Blick auf den Zürichsee","Living room overlooking Lake Zurich"],
     ["https://a0.muscache.com/im/pictures/hosting/Hosting-1805219511642885667/original/26ffb82b-2624-4479-840f-377d21578b9f.jpeg?im_w=1200","Grosser Esstisch für gemeinsame Mahlzeiten","Large dining table for shared meals"],
@@ -100,7 +107,7 @@ function showImage(index){
   const gallery=galleries[activeGallery];
   active=(index+gallery.length)%gallery.length;
   dialogImage.src=gallery[active][0];
-  dialogImage.alt=['wetzikon','rueschlikon'].includes(activeGallery) && document.documentElement.lang==='en'?gallery[active][2]:gallery[active][1];
+  dialogImage.alt=['wetzikon','wetzikonBahnhof','rueschlikon'].includes(activeGallery) && document.documentElement.lang==='en'?gallery[active][2]:gallery[active][1];
   counter.textContent=(active+1)+' / '+gallery.length;
 }
 document.querySelectorAll('[data-gallery]').forEach(btn=>{
@@ -135,6 +142,13 @@ document.querySelectorAll('[data-wetzikon-gallery]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     activeGallery='wetzikon';
     showImage(Number(btn.dataset.wetzikonGallery));
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('[data-wetzikon-bahnhof-gallery]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeGallery='wetzikonBahnhof';
+    showImage(Number(btn.dataset.wetzikonBahnhofGallery));
     dialog.showModal();
   });
 });
@@ -280,6 +294,41 @@ document.addEventListener('keydown',e=>{
 // Homepage language switcher (Smoobu iframe content intentionally excluded)
 (function(){
   const deToEn = new Map(Object.entries({
+    "Wetzikon Studio":"Wetzikon Studio",
+    "Wetzikon Bahnhof":"Wetzikon Station",
+    "Wohnung Wetzikon":"Wetzikon Apartment",
+    "Bahnhof":"Station",
+    "BAHNHOF":"STATION",
+    "Wohnung Wetzikon Bahnhof":"Wetzikon Station Apartment",
+    "Zentrale 2-Zimmer-Wohnung für bis zu 5 Gäste":"Central two-room apartment for up to 5 guests",
+    "ZENTRAL · FAMILIE · BUSINESS":"CENTRAL · FAMILY · BUSINESS",
+    "Ankommen, Tür auf, zuhause sein. Unsere Wohnung an der Bahnhofstrasse liegt nur wenige Schritte vom Bahnhof Wetzikon. Ideal für Familien, Freunde und alle, die beruflich in der Region sind.":"Arrive, open the door and feel at home. Our apartment on Bahnhofstrasse is just a few steps from Wetzikon station. Ideal for families, friends and anyone working in the area.",
+    "Bis 5 Gäste":"Up to 5 guests",
+    "2 Doppelbetten (160 × 200 cm) · Schlafsofa":"2 double beds (160 × 200 cm) · sofa bed",
+    "2 separate Zimmer":"2 separate rooms",
+    "Zweites Zimmer separat abschliessbar":"Second room separately lockable",
+    "Küche beim Hauptzimmer":"Kitchen next to the main room",
+    "Parkplatz beim Haus":"Parking at the house",
+    "Self Check-in · Nähe Bahnhof":"Self check-in · near the station",
+    "Ankommen. Tür auf. Zuhause sein.":"Arrive. Open the door. Feel at home.",
+    "Im Hauptzimmer findest du ein Doppelbett, das Schlafsofa und einen Fernseher. Hier sind auch die kleine, gut ausgestattete Küche und das Bad. Das zweite Zimmer hat ein eigenes Doppelbett und ist separat abschliessbar. So haben alle ihren Rückzugsort.":"The main room has a double bed, a sofa bed and a TV. The small, well-equipped kitchen and bathroom are here too. The second room has its own double bed and can be locked separately, giving everyone their own space.",
+    "Mit dem Zug bist du in etwa 20 Minuten in Zürich, und der Pfäffikersee liegt ganz in der Nähe. Du checkst bequem selbst ein, dein Schlüssel wartet im Schlüsselsafe.":"Zurich is about 20 minutes away by train, and Lake Pfäffikon is nearby. Self check-in is easy: your key will be waiting in the key safe.",
+    "Gut zu wissen":"Good to know",
+    "Die beiden Zimmer liegen im Erdgeschoss links und rechts vom Hausflur, den auch die anderen Hausbewohner benutzen. Küche und Bad sind beim Hauptzimmer.":"The two rooms are on the ground floor, on opposite sides of a hallway shared with other residents. The kitchen and bathroom are next to the main room.",
+    "Das zweite Zimmer ist bei Buchungen ab 3 Personen inbegriffen.":"The second room is included in bookings for three or more guests.",
+    "Vor dem Hauseingang hat es ein paar Stufen.":"There are a few steps in front of the building entrance.",
+    "Check-in ab 16:00 Uhr, Check-out bis 11:00 Uhr.":"Check-in from 4 pm, check-out by 11 am.",
+    "2 Doppelbetten":"2 double beds",
+    "Kühlschrank":"Fridge",
+    "Mikrowelle":"Microwave",
+    "Wasserkocher":"Kettle",
+    "Verdunklungsvorhänge":"Blackout curtains",
+    "Bettwäsche und Badetücher":"Bed linen and bath towels",
+    "Parkplatz":"Parking space",
+    "Hunde willkommen (gegen Aufpreis)":"Dogs welcome (additional charge)",
+    "DIREKT BUCHEN · WETZIKON BAHNHOF":"BOOK DIRECT · WETZIKON STATION",
+    "Wetzikon Studio buchen":"Book Wetzikon Studio",
+    "Wetzikon Bahnhof buchen":"Book Wetzikon Station",
     "Du interessierst dich bereits für diese Unterkunft? Schreib uns gerne eine Nachricht. Wir freuen uns auf deine Anfrage und helfen dir persönlich weiter.":"Already interested in this property? Send us a message. We look forward to your enquiry and will be happy to help you personally.",
     "Online-Buchung · Coming soon":"Online booking · Coming soon",
     "Jetzt unverbindlich anfragen":"Enquire now",
@@ -493,6 +542,12 @@ document.addEventListener('keydown',e=>{
           'Haus am See Rüschlikon: Bild 3 vergrössern':'Lakeside house Rüschlikon: enlarge photo 3',
           'Haus am See Rüschlikon: Bild 4 vergrössern':'Lakeside house Rüschlikon: enlarge photo 4',
           'Haus am See Rüschlikon: Bild 5 vergrössern':'Lakeside house Rüschlikon: enlarge photo 5',
+          'Wohnung Wetzikon Bahnhof: Bild 1 vergrössern':'Wetzikon Station apartment: enlarge photo 1',
+          'Wohnung Wetzikon Bahnhof: Bild 2 vergrössern':'Wetzikon Station apartment: enlarge photo 2',
+          'Wohnung Wetzikon Bahnhof: Bild 3 vergrössern':'Wetzikon Station apartment: enlarge photo 3',
+          'Wohnung Wetzikon Bahnhof: Bild 4 vergrössern':'Wetzikon Station apartment: enlarge photo 4',
+          'Wohnung Wetzikon Bahnhof: Bild 5 vergrössern':'Wetzikon Station apartment: enlarge photo 5',
+          'Wohnung Wetzikon Bahnhof Direktbuchung':'Wetzikon Station apartment direct booking',
           'Erlebnisse rund um Wetzikon':'Experiences around Wetzikon',
           'Wie können wir dir helfen?':'How can we help you?',
           'Hauptnavigation':'Main navigation',
@@ -512,7 +567,7 @@ document.addEventListener('keydown',e=>{
       });
     });
 
-    document.querySelectorAll('#wetzikon img[data-alt-en],#rueschlikon img[data-alt-en],.stay-card-rueschlikon img[data-alt-en]').forEach(img=>{
+    document.querySelectorAll('img[data-alt-en]').forEach(img=>{
       if(!img.dataset.altDe) img.dataset.altDe=img.alt;
       img.alt=english?img.dataset.altEn:img.dataset.altDe;
     });

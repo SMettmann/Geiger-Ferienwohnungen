@@ -20,8 +20,8 @@
     if(contact){send('contact_open');return;}
     const link=event.target.closest('a[href]');
     if(!link)return;
-    const match=link.getAttribute('href')?.match(/^#(kilchberg|zurich|dietlikon|churwalden|wetzikon|rueschlikon)-buchen$/);
-    if(match)send('book_'+match[1]);
+    const match=link.getAttribute('href')?.match(/^#(kilchberg|zurich|dietlikon|churwalden|wetzikon(?:-bahnhof)?|rueschlikon)-buchen$/);
+    if(match)send('book_'+(match[1]==='wetzikon-bahnhof'?'wetzikon':match[1]));
   },true);
   window.addEventListener('swh:contact-sent',()=>send('contact_sent'));
 })();
