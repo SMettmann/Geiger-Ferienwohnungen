@@ -43,9 +43,7 @@
     smoobuScript.src='https://login.smoobu.com/js/Settings/BookingToolIframe.js';
     smoobuScript.onload=()=>{
       BookingToolIframe.initialize({
-        url: property==='3597780'
-          ? 'https://login.smoobu.com/de/booking-tool/iframe/1676062/3597780'
-          : 'https://login.smoobu.com/de/booking-tool/iframe/1676062?apartmentGroups[]='+property,
+        url:'https://login.smoobu.com/de/booking-tool/iframe/1676062?apartmentGroups[]='+property,
         baseUrl:'https://login.smoobu.com',
         target:'#bookingTarget'
       });
